@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balanced-TL · Md Jihadul Islam</title>
+<meta name="claude:search" content="A multi-page personal portfolio for a computer science graduate working on machine learning for cybersecurity. Dark navy pages with teal accents show projects, case studies with result charts, education, skills and contact details. Also called a developer portfolio or CV website.">
+<meta name="description" content="Md Jihadul Islam: final-year CSE student at Daffodil International University working on machine learning for cybersecurity, intrusion and anomaly detection, and data analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html"><span>MJ</span>Md Jihadul Islam</a><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current=page>Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main>
+
+<section class="band"><div class="wrap">
+<div class="crumb"><a href="projects.html">← All projects</a></div>
+<div class="kind">Research project</div>
+<h1>When does transfer learning help intrusion detection?</h1>
+<p class="lead">Intrusion detectors do well on attacks they were trained on but become unreliable when a new attack group appears. Labels are expensive, and fine-tuning can make a model forget what it already knew. This project tests when transfer learning actually helps a detector that has only a few labelled examples of a new attack group.</p>
+<dl class="meta"><div><dt>Datasets</dt><dd>CIC-IDS2017, CSE-CIC-IDS2018, UNSW-NB15</dd></div><div><dt>Protocol</dt><dd>12 leave-one-attack-group-out tasks, 7 folds, at most 150 labelled attacks per fold</dd></div><div><dt>Stack</dt><dd>Python, TensorFlow/Keras, scikit-learn, XGBoost, imbalanced-learn</dd></div><div><dt>Demo</dt><dd>Streamlit app and FastAPI service</dd></div></dl>
+<div class="btns"><a class="btn main" href="https://github.com/zer0rJR/intrusion-detection-transfer-learning">Code, notebooks and demo</a></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Results</h2>
+<div class="two">
+<div><h3>Mean target F1 over 12 tasks</h3>
+<div class="bars"><div class="bar"><span>Standard transfer</span><div class="track"><i class="g" style="width:75.9%"></i></div><em>0.759</em></div><div class="bar"><span>Balanced-TL</span><div class="track"><i class="" style="width:78.1%"></i></div><em>0.781</em></div><div class="bar"><span>XGBoost baseline</span><div class="track"><i class="c" style="width:81.0%"></i></div><em>0.810</em></div></div>
+<p class="muted">Balanced fine-tuning beats ordinary transfer learning on average. A strong tree-based baseline is still essential, and it was the strongest overall.</p></div>
+<div><h3>Protecting what the model knew</h3>
+<div class="figs"><div class="fig"><b>0.818 → 0.977</b><span>mean source average precision after adaptation, with source replay</span></div>
+<div class="fig"><b>≈ 0.786</b><span>target F1 with replay, 4-fold study</span></div></div>
+<p class="muted">The zero-day extension with anomaly detectors gave no consistent improvement and is reported as a negative result.</p></div>
+</div>
+<figure><img src="img/tl-heatmap.jpg" alt="Heatmap of target F1 for Scratch, TL, Balanced-TL and XGBoost across 12 attack-group tasks" loading="lazy" width="1300" height="925"><figcaption>Target F1 for each of the 12 held-out attack groups.</figcaption></figure>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>What I built</h2>
+<ol class="steps">
+<li><b>Balanced-TL.</b> A multilayer perceptron pretrained on source traffic, then fine-tuned on the target attack group with training-only minority oversampling, so the few new attack examples are not drowned out by benign traffic.</li>
+<li><b>Source replay.</b> Mixing a small sample of source data into fine-tuning to reduce forgetting of earlier attacks.</li>
+<li><b>Zero-day extension.</b> Combining the source detector with benign-trained anomaly detectors to flag attacks that no labelled example covers.</li>
+<li><b>Strong baselines.</b> Ordinary transfer learning, the same network trained from scratch and a target-only XGBoost model, all given the same labelled flows.</li>
+</ol>
+<div class="two">
+<figure><img src="img/tl-pipeline.jpg" alt="Experiment pipeline from three datasets to source and target splits and four methods" loading="lazy" width="1300" height="886"><figcaption>Experiment protocol.</figcaption></figure>
+<figure><img src="img/tl-retention.jpg" alt="Dot plot of source average precision after adaptation for each task" loading="lazy" width="1300" height="859"><figcaption>Source average precision after adaptation; the black mark is before adaptation.</figcaption></figure>
+</div>
+<p class="muted">An earlier cross-dataset experiment (one seed) adapted a CIC-IDS2017 network to UNSW-NB15 through a trainable feature adapter and reached F1 0.9232, against 0.9109 from scratch.</p>
+</div></section>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Md Jihadul Islam · B.Sc. in CSE, Daffodil International University</span><span><a href="https://github.com/zer0rJR">GitHub</a> · <a href="https://www.linkedin.com/in/jihad1221">LinkedIn</a> · jihad4299@gmail.com</span></div></footer>
+</body>
+</html>

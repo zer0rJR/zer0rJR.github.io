@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bus ticket system · Md Jihadul Islam</title>
+<meta name="claude:search" content="A multi-page personal portfolio for a computer science graduate working on machine learning for cybersecurity. Dark navy pages with teal accents show projects, case studies with result charts, education, skills and contact details. Also called a developer portfolio or CV website.">
+<meta name="description" content="Md Jihadul Islam: final-year CSE student at Daffodil International University working on machine learning for cybersecurity, intrusion and anomaly detection, and data analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html"><span>MJ</span>Md Jihadul Islam</a><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current=page>Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main>
+
+<section class="band"><div class="wrap">
+<div class="crumb"><a href="projects.html">← All projects</a></div>
+<div class="kind">Course team project · CSE312 Database Management System · April 2025</div>
+<h1>Bus ticket and service management system</h1>
+<p class="lead">A database-driven system that automates bus operations: online ticketing, seat management, routes and schedules, payments, feedback, staff and drivers, and bus maintenance, with Admin, Seller and Customer roles.</p>
+<dl class="meta"><div><dt>Team</dt><dd>Md Jihadul Islam, Tasnim Khan Tithi, MD. Ebney Sabit, Dipto Chandra Paul, Sabequn Nahar Santa</dd></div><div><dt>Supervisor</dt><dd>Taslima Ferdaus Shuva, Assistant Professor, Dept. of CSE, DIU</dd></div><div><dt>Stack</dt><dd>MySQL 8, Node.js, Express</dd></div><div><dt>Course</dt><dd>CSE312 Database Management System, mini lab project</dd></div></dl>
+<div class="btns"><a class="btn main" href="https://github.com/zer0rJR/Bus-ticket-Management-System">Code on GitHub</a></div>
+</div></section>
+<section class="band alt"><div class="wrap">
+<h2>Database design</h2>
+<div class="grid">
+<article class="card"><div class="kind">View</div><h3>BookedTicketsDetails</h3><p class="muted">Passenger, ticket, schedule and route in one result.</p></article>
+<article class="card"><div class="kind">View</div><h3>RouteFeedbackSummary</h3><p class="muted">Average rating and feedback count per route.</p></article>
+<article class="card"><div class="kind">Procedure</div><h3>GetUserBookings</h3><p class="muted">All bookings and tickets of a user.</p></article>
+<article class="card"><div class="kind">Procedure</div><h3>GetRevenueReport</h3><p class="muted">Total tickets sold and revenue.</p></article>
+<article class="card"><div class="kind">Trigger</div><h3>after_ticket_insert</h3><p class="muted">Decreases available seats and locks the seat.</p></article>
+<article class="card"><div class="kind">Trigger</div><h3>after_ticket_delete</h3><p class="muted">Restores the seat on cancellation.</p></article>
+</div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>REST API</h2>
+<p class="muted">A Node.js and Express backend with transactional booking, reports and CRUD for users, buses, routes, drivers, schedules, seats, services, staff, bookings, tickets, payments and feedback.</p>
+<ol class="steps">
+<li><b>Search.</b> Find buses by origin, destination and date.</li>
+<li><b>Seats.</b> List the seats of a schedule's bus.</li>
+<li><b>Book.</b> One transaction creates the booking and ticket; the trigger locks the seat.</li>
+<li><b>Reports.</b> Revenue, booked tickets and route feedback, read from the procedures and views.</li>
+</ol>
+</div></section>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Md Jihadul Islam · B.Sc. in CSE, Daffodil International University</span><span><a href="https://github.com/zer0rJR">GitHub</a> · <a href="https://www.linkedin.com/in/jihad1221">LinkedIn</a> · jihad4299@gmail.com</span></div></footer>
+</body>
+</html>

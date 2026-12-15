@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLEAR-IDS · Md Jihadul Islam</title>
+<meta name="claude:search" content="A multi-page personal portfolio for a computer science graduate working on machine learning for cybersecurity. Dark navy pages with teal accents show projects, case studies with result charts, education, skills and contact details. Also called a developer portfolio or CV website.">
+<meta name="description" content="Md Jihadul Islam: final-year CSE student at Daffodil International University working on machine learning for cybersecurity, intrusion and anomaly detection, and data analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html"><span>MJ</span>Md Jihadul Islam</a><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current=page>Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main>
+
+<section class="band"><div class="wrap">
+<div class="crumb"><a href="projects.html">← All projects</a></div>
+<div class="kind">B.Sc. thesis · Daffodil International University · defended December 2026</div>
+<h1>CLEAR-IDS: two-stage intrusion and anomaly detection</h1>
+<p class="lead">A network intrusion detector has to find attacks it was trained on and attacks it has never seen, while keeping false alarms within what a security team can handle. After deployment its thresholds must be refreshed from recent traffic that is unlabelled and may already contain attacks. CLEAR-IDS is built for exactly that.</p>
+<dl class="meta"><div><dt>Team</dt><dd>Md Jihadul Islam and Alvhi Hasan</dd></div><div><dt>Supervisor</dt><dd>Abdullah Al-Amin, Lecturer, Dept. of CSE, DIU</dd></div><div><dt>Co-supervisor</dt><dd>Md. Ashraful Islam Talukder, Lecturer, Dept. of CSE, DIU</dd></div><div><dt>Stack</dt><dd>Python, LightGBM, scikit-learn, pandas, NumPy, Matplotlib</dd></div></dl>
+<div class="btns"><a class="btn main" href="https://github.com/zer0rJR/clear-ids">Code and results on GitHub</a></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Results</h2>
+<p class="muted">Time-ordered splits, false-alarm budget α = 1%, three seeds. The test attacks of CIC-IDS2017 and CSE-CIC-IDS2018 all belonged to families absent from training.</p>
+<div class="two">
+<div><h3>Macro recall, initial thresholds</h3>
+<div class="bars"><div class="bar"><span>CIC-IDS2017</span><div class="track"><i class="" style="width:100%"></i></div><em>100.0%</em></div><div class="bar"><span>UNSW-NB15</span><div class="track"><i class="" style="width:99.98%"></i></div><em>99.98%</em></div><div class="bar"><span>CSE-CIC-IDS2018</span><div class="track"><i class="" style="width:57.5%"></i></div><em>57.5%</em></div></div>
+<p class="muted">F1 score: 99.4%, 98.9% and 40.4%.</p></div>
+<div><h3>After threshold refresh</h3>
+<div class="bars"><div class="bar"><span>Naive · CIC-IDS2017</span><div class="track"><i class="g" style="width:71.9%"></i></div><em>71.9%</em></div><div class="bar"><span>CLEAR · CIC-IDS2017</span><div class="track"><i class="" style="width:99.4%"></i></div><em>99.4%</em></div><div class="bar"><span>Naive · UNSW-NB15</span><div class="track"><i class="g" style="width:16.8%"></i></div><em>16.8%</em></div><div class="bar"><span>CLEAR · UNSW-NB15</span><div class="track"><i class="" style="width:100%"></i></div><em>100.0%</em></div><div class="bar"><span>Naive · CSE-CIC-2018</span><div class="track"><i class="g" style="width:36.5%"></i></div><em>36.5%</em></div><div class="bar"><span>CLEAR · CSE-CIC-2018</span><div class="track"><i class="" style="width:53.7%"></i></div><em>53.7%</em></div></div>
+<p class="muted">Macro recall after a naive refresh (grey) and after the CLEAR-IDS refresh with 30 analyst minutes per window (teal).</p></div>
+</div>
+<div class="figs" style="margin-top:20px">
+<div class="fig"><b>95.7%</b><span>of held-out NMAP scans caught by the host-level stage, where a flow-level stage found 2.4%</span></div>
+<div class="fig"><b>16.1% → 57.5%</b><span>macro recall on CSE-CIC-IDS2018 once the host-level stage was added</span></div>
+<div class="fig"><b>1.41%</b><span>false-positive rate on CIC-IDS2017 after refresh, half of the fixed thresholds' 2.81%</span></div>
+</div>
+<figure><img src="img/clear-ids-recall.jpg" alt="Bar chart of macro recall by method on CIC-IDS2017, CSE-CIC-IDS2018 and UNSW-NB15" loading="lazy" width="1400" height="636"><figcaption>Macro recall of CLEAR-IDS against other refresh strategies on the three datasets.</figcaption></figure>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>How it works</h2>
+<ol class="steps">
+<li><b>Stage 1, known attacks.</b> A LightGBM multiclass classifier trained on benign traffic and every known attack family.</li>
+<li><b>Stage 2, unfamiliar behaviour.</b> An Isolation Forest scores each source host over five-minute buckets, exposing scans and floods whose single flows look normal.</li>
+<li><b>One false-alarm budget.</b> Split-conformal calibration sets both thresholds so the two stages together spend a single benign false-positive budget α of 1%.</li>
+<li><b>Contamination-aware refresh.</b> Thresholds are refreshed window by window after a time-limited analyst review of evidence groups ranked by their influence. Confirmed attacks are removed, a bounded correction covers unreviewed ones, and a surge check guards against attack bursts.</li>
+</ol>
+<figure><img src="img/clear-ids-pipeline.jpg" alt="CLEAR-IDS pipeline diagram with Phase A offline build, Phase B online detection and Phase C recalibration" loading="lazy" width="1400" height="1880"><figcaption>The three phases: A builds and calibrates the models, B detects on live traffic, C recalibrates the thresholds after each window.</figcaption></figure>
+<h3>Limitations</h3>
+<p class="muted">Refreshing did not raise recall above the fixed thresholds, botnet traffic remained hard to detect, and wrong analyst verdicts on large evidence groups are the main weakness.</p>
+</div></section>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Md Jihadul Islam · B.Sc. in CSE, Daffodil International University</span><span><a href="https://github.com/zer0rJR">GitHub</a> · <a href="https://www.linkedin.com/in/jihad1221">LinkedIn</a> · jihad4299@gmail.com</span></div></footer>
+</body>
+</html>

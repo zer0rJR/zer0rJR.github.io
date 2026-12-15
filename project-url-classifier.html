@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL classifier · Md Jihadul Islam</title>
+<meta name="claude:search" content="A multi-page personal portfolio for a computer science graduate working on machine learning for cybersecurity. Dark navy pages with teal accents show projects, case studies with result charts, education, skills and contact details. Also called a developer portfolio or CV website.">
+<meta name="description" content="Md Jihadul Islam: final-year CSE student at Daffodil International University working on machine learning for cybersecurity, intrusion and anomaly detection, and data analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html"><span>MJ</span>Md Jihadul Islam</a><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current=page>Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main>
+
+<section class="band"><div class="wrap">
+<div class="crumb"><a href="projects.html">← All projects</a></div>
+<div class="kind">Course team project · Machine Learning</div>
+<h1>Malicious URL classifier</h1>
+<p class="lead">A four-class classifier that sorts URLs into benign, phishing, malware and defacement, trained on 651,191 URLs using lexical features and served through a web interface.</p>
+<dl class="meta"><div><dt>Data</dt><dd>651,191 URLs, 4 classes</dd></div><div><dt>Best model</dt><dd>XGBoost, chosen from ten models</dd></div><div><dt>Score</dt><dd>0.9437 macro-F1 on the held-out test set</dd></div><div><dt>Stack</dt><dd>Python, scikit-learn, XGBoost</dd></div></dl>
+<div class="btns"><a class="btn main" href="https://github.com/zer0rJR/url-classifier-app">Code on GitHub</a></div>
+</div></section>
+<section class="band alt"><div class="wrap">
+<div class="two">
+<div><h2>What we did</h2>
+<ol class="steps">
+<li><b>Lexical features.</b> Engineered features from the URL text itself, so a link can be scored without visiting it.</li>
+<li><b>Model comparison.</b> Compared ten models under the same split and picked XGBoost on macro-F1, which weighs the rarer attack classes fairly.</li>
+<li><b>Web interface.</b> Wrapped the final model in a small app that classifies a pasted URL.</li>
+</ol></div>
+<div><h2>Four classes</h2>
+<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<div class="card" style="padding:16px"><b style="color:var(--teal)">Benign</b><span class="muted">Safe links</span></div>
+<div class="card" style="padding:16px"><b style="color:var(--coral)">Phishing</b><span class="muted">Credential theft</span></div>
+<div class="card" style="padding:16px"><b style="color:var(--coral)">Malware</b><span class="muted">Malicious downloads</span></div>
+<div class="card" style="padding:16px"><b style="color:var(--coral)">Defacement</b><span class="muted">Hijacked sites</span></div>
+</div>
+<div class="figs" style="margin-top:18px"><div class="fig"><b>0.9437</b><span>macro-F1 on the held-out test set</span></div></div></div>
+</div>
+</div></section>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Md Jihadul Islam · B.Sc. in CSE, Daffodil International University</span><span><a href="https://github.com/zer0rJR">GitHub</a> · <a href="https://www.linkedin.com/in/jihad1221">LinkedIn</a> · jihad4299@gmail.com</span></div></footer>
+</body>
+</html>

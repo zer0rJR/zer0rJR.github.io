@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Md Jihadul Islam</title>
+<meta name="claude:search" content="A multi-page personal portfolio for a computer science graduate working on machine learning for cybersecurity. Dark navy pages with teal accents show projects, case studies with result charts, education, skills and contact details. Also called a developer portfolio or CV website.">
+<meta name="description" content="Md Jihadul Islam: final-year CSE student at Daffodil International University working on machine learning for cybersecurity, intrusion and anomaly detection, and data analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html"><span>MJ</span>Md Jihadul Islam</a><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html" aria-current=page>Contact</a></nav></div></header>
+<main>
+
+<style>
+.cgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:26px}
+.cgrid .card b{font-size:18px;overflow-wrap:anywhere}
+#copied{color:var(--teal);font-size:14.5px;min-height:1.4em;margin-top:8px}
+button.btn{font:inherit;font-weight:600;cursor:pointer}
+</style>
+<section class="band"><div class="wrap">
+<h1>Contact</h1>
+<p class="lead">I'm open to entry-level roles as a Machine Learning Engineer, Data Analyst or SOC/Security Analyst, in Dhaka or remote, and available to start right away.</p>
+<div class="cgrid">
+<div class="card"><div class="kind">Email</div><b>jihad4299@gmail.com</b><div class="btns"><button class="btn main" id="copy" type="button">Copy email</button><a class="btn" href="mailto:jihad4299@gmail.com">Open mail</a></div><div id="copied" role="status"></div></div>
+<div class="card"><div class="kind">LinkedIn</div><b>linkedin.com/in/jihad1221</b><div class="btns"><a class="btn" href="https://www.linkedin.com/in/jihad1221">Open profile</a></div></div>
+<div class="card"><div class="kind">GitHub</div><b>github.com/zer0rJR</b><div class="btns"><a class="btn" href="https://github.com/zer0rJR">Open GitHub</a></div></div>
+<div class="card"><div class="kind">Location</div><b>Mirpur, Dhaka, Bangladesh</b><p class="muted" style="margin-top:8px">Graduating December 2026 from Daffodil International University.</p></div>
+</div>
+</div></section>
+<script>{
+const b=document.getElementById('copy'),s=document.getElementById('copied');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('jihad4299@gmail.com');s.textContent='Email copied.'}catch(e){s.textContent='Copy failed. The address is jihad4299@gmail.com.'}});
+}</script>
+
+</main>
+<footer><div class="wrap"><span>© 2026 Md Jihadul Islam · B.Sc. in CSE, Daffodil International University</span><span><a href="https://github.com/zer0rJR">GitHub</a> · <a href="https://www.linkedin.com/in/jihad1221">LinkedIn</a> · jihad4299@gmail.com</span></div></footer>
+</body>
+</html>
