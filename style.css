@@ -213,3 +213,14 @@ h1,h2,.big{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;lett
 @media(max-width:640px){header nav{flex-wrap:nowrap;gap:0;justify-content:space-between;margin:0 -8px 6px}header nav a{padding:10px 8px;font-size:15px}}
 @media(max-width:360px){header nav a{padding:10px 5px;font-size:14px}}
 .doc .alt{font-size:15px;margin-top:12px}
+/* resume page v2: three cards */
+.docs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.doc{grid-template-columns:minmax(0,1fr);gap:0;padding:18px;display:flex;flex-direction:column}
+.doc .prev{margin-bottom:16px}
+.doc h2{margin:0}
+.doc .pages{font-size:14.5px;color:var(--blue);font-weight:500;margin:2px 0 8px}
+.doc p{font-size:16px}
+.doc .btns{margin-top:auto;padding-top:14px;flex-direction:row;flex-wrap:wrap}
+.doc .btns .btn{flex:1 1 auto}
+@media(max-width:1000px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.docs{grid-template-columns:minmax(0,1fr)}.doc .prev{max-width:none}}
