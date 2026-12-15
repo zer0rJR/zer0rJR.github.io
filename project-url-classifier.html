@@ -18,17 +18,17 @@
 <div class="crumb"><a href="projects.html">← All projects</a></div>
 <div class="kind">Course team project · Machine Learning</div>
 <h1>Malicious URL classifier</h1>
-<p class="lead">A four-class classifier that sorts URLs into benign, phishing, malware and defacement, trained on 651,191 URLs using lexical features and served through a web interface.</p>
+<p class="lead">In our Machine Learning course, my team built a model that looks at a URL's text and says whether it's benign, phishing, malware or defacement. We trained it on 651,191 URLs and put it behind a small web app.</p>
 <dl class="meta"><div><dt>Data</dt><dd>651,191 URLs, 4 classes</dd></div><div><dt>Best model</dt><dd>XGBoost, chosen from ten models</dd></div><div><dt>Score</dt><dd>0.9437 macro-F1 on the held-out test set</dd></div><div><dt>Stack</dt><dd>Python, scikit-learn, XGBoost</dd></div></dl>
 <div class="btns"><a class="btn main" href="https://github.com/zer0rJR/url-classifier-app">Code on GitHub</a></div>
 </div></section>
 <section class="band alt"><div class="wrap">
 <div class="two">
-<div><h2>What we did</h2>
+<div><h2>How we built it</h2>
 <ol class="steps">
-<li><b>Lexical features.</b> Engineered features from the URL text itself, so a link can be scored without visiting it.</li>
-<li><b>Model comparison.</b> Compared ten models under the same split and picked XGBoost on macro-F1, which weighs the rarer attack classes fairly.</li>
-<li><b>Web interface.</b> Wrapped the final model in a small app that classifies a pasted URL.</li>
+<li><b>Features from the URL text.</b> We built features from the link itself, so it can be checked without ever opening it.</li>
+<li><b>Ten models, one split.</b> We compared ten models on the same data and picked XGBoost by macro-F1, so the rarer attack types counted as much as benign links.</li>
+<li><b>A small web app.</b> Paste a URL and it tells you which of the four classes it falls in.</li>
 </ol></div>
 <div><h2>Four classes</h2>
 <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">

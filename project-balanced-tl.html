@@ -18,7 +18,7 @@
 <div class="crumb"><a href="projects.html">← All projects</a></div>
 <div class="kind">Research project</div>
 <h1>When does transfer learning help intrusion detection?</h1>
-<p class="lead">Intrusion detectors do well on attacks they were trained on but become unreliable when a new attack group appears. Labels are expensive, and fine-tuning can make a model forget what it already knew. This project tests when transfer learning actually helps a detector that has only a few labelled examples of a new attack group.</p>
+<p class="lead">Detectors do well on attacks they were trained on and struggle when a new kind shows up. Labels are expensive, and fine-tuning can make a model forget what it knew. In this project I tested when transfer learning actually helps, if you only have a few labelled examples of the new attack.</p>
 <dl class="meta"><div><dt>Datasets</dt><dd>CIC-IDS2017, CSE-CIC-IDS2018, UNSW-NB15</dd></div><div><dt>Protocol</dt><dd>12 leave-one-attack-group-out tasks, 7 folds, at most 150 labelled attacks per fold</dd></div><div><dt>Stack</dt><dd>Python, TensorFlow/Keras, scikit-learn, XGBoost, imbalanced-learn</dd></div><div><dt>Demo</dt><dd>Streamlit app and FastAPI service</dd></div></dl>
 <div class="btns"><a class="btn main" href="https://github.com/zer0rJR/intrusion-detection-transfer-learning">Code, notebooks and demo</a></div>
 </div></section>

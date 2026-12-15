@@ -15,70 +15,77 @@
 <main>
 
 <style>
-.hero{background:radial-gradient(120% 90% at 85% 10%,#123047 0%,var(--bg) 60%)}
-.hero .wrap{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:center}
-.pic{position:relative;max-width:520px;margin-inline:auto;width:100%}
-.net{width:100%;height:auto;display:block}
-.me{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44%;border-radius:50%;border:5px solid var(--teal);box-shadow:0 18px 50px rgba(0,0,0,.5)}
-.status{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:#99f6e4;background:#0f2a33;border:1px solid #155e63;padding:6px 12px;border-radius:999px;margin-bottom:18px}
-.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
-.roles{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:18px}
-.roles div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
-.roles b{display:block;font-size:19px;margin-bottom:6px}
+.hero{background:radial-gradient(110% 90% at 15% 0%,#123047 0%,var(--bg) 62%)}
+.hero .wrap{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.portrait{max-width:260px;margin-inline:0}}
+.portrait{position:relative;max-width:440px;width:100%;margin-inline:auto}
+.portrait img{position:relative;width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;border:4px solid var(--teal);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.portrait .here{position:absolute;left:16px;bottom:16px;background:rgba(11,18,32,.88);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14.5px;color:#cbd5e1}
+.hi{font-size:clamp(19px,2vw,22px);color:var(--teal);font-weight:600;margin-bottom:6px}
+.hero p{font-size:clamp(17px,1.6vw,19px);color:#cdd6e4}
+.now{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.now li{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:16px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.now b{color:var(--teal)}
+@media(max-width:520px){.now li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.story p{font-size:17px;color:#d3dbe7}
+.say{text-align:center}
+@media(max-width:820px){.portrait{max-width:240px;margin-inline:0}}.say p{margin-inline:auto}.say .btns{justify-content:center}
 </style>
 <section class="band hero"><div class="wrap">
+<div class="portrait"><img src="img/photo.jpg" alt="Md Jihadul Islam" width="440" height="440"><span class="here">Mirpur, Dhaka</span></div>
 <div>
-<div class="status">Open to entry-level roles · graduating December 2026</div>
-<h1>Md Jihadul Islam</h1>
-<p class="lead">I build machine learning models that detect network attacks, including attacks a model has never seen before. Final-year B.Sc. in Computer Science and Engineering student at Daffodil International University.</p>
-<div class="btns"><a class="btn main" href="projects.html">View my projects</a><a class="btn" href="contact.html">Contact me</a><a class="btn" href="https://github.com/zer0rJR">GitHub</a><a class="btn" href="https://www.linkedin.com/in/jihad1221">LinkedIn</a></div>
+<div class="hi">Hi, I'm Jihadul.</div>
+<h1>I build machine learning models that catch network attacks.</h1>
+<p>I'm a final-year Computer Science and Engineering student at Daffodil International University. I'm from Shibpur in Narsingdi, and I live and study in Dhaka.</p>
+<p>Most of my work is about one question: can a model spot an attack it was never trained on? My thesis and my research project both try to answer it, with real public traffic data and honest baselines.</p>
+<div class="btns"><a class="btn main" href="projects.html">See what I've built</a><a class="btn" href="contact.html">Say hello</a><a class="btn" href="https://github.com/zer0rJR">GitHub</a><a class="btn" href="https://www.linkedin.com/in/jihad1221">LinkedIn</a></div>
 </div>
-<div class="pic"><svg class="net" viewBox="0 0 520 440" role="img" aria-label="Illustration: a network of hosts in which two anomalous hosts are flagged">
-<defs><radialGradient id="glow" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".22"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient></defs>
-
-<g stroke="#2dd4bf" stroke-opacity=".35" stroke-width="1.4">
-<line x1="40" y1="70" x2="130" y2="40"/><line x1="130" y1="40" x2="215" y2="90"/><line x1="40" y1="70" x2="90" y2="160"/><line x1="90" y1="160" x2="215" y2="90"/><line x1="215" y1="90" x2="330" y2="50"/><line x1="330" y1="50" x2="450" y2="80"/><line x1="450" y1="80" x2="480" y2="190"/><line x1="90" y1="160" x2="60" y2="270"/><line x1="60" y1="270" x2="120" y2="360"/><line x1="120" y1="360" x2="240" y2="400"/><line x1="240" y1="400" x2="370" y2="390"/><line x1="370" y1="390" x2="470" y2="320"/><line x1="470" y1="320" x2="480" y2="190"/><line x1="60" y1="270" x2="150" y2="250"/><line x1="215" y1="90" x2="150" y2="250"/>
-</g>
-<g stroke="#fb7185" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="4 5">
-<line x1="40" y1="70" x2="130" y2="40"/><line x1="40" y1="70" x2="90" y2="160"/><line x1="40" y1="70" x2="60" y2="270"/><line x1="40" y1="70" x2="150" y2="250"/><line x1="470" y1="320" x2="370" y2="390"/><line x1="470" y1="320" x2="480" y2="190"/>
-</g>
-<g fill="#2dd4bf"><circle cx="130" cy="40" r="6"/><circle cx="215" cy="90" r="7"/><circle cx="90" cy="160" r="6"/><circle cx="330" cy="50" r="6"/><circle cx="450" cy="80" r="6"/><circle cx="480" cy="190" r="6"/><circle cx="60" cy="270" r="6"/><circle cx="120" cy="360" r="6"/><circle cx="240" cy="400" r="6"/><circle cx="370" cy="390" r="6"/><circle cx="150" cy="250" r="6"/></g>
-<g><circle cx="40" cy="70" r="20" fill="#fb7185" fill-opacity=".18"/><circle cx="40" cy="70" r="9" fill="#fb7185"/><circle cx="470" cy="320" r="20" fill="#fb7185" fill-opacity=".18"/><circle cx="470" cy="320" r="9" fill="#fb7185"/></g>
-<g font-family="Fira Sans,sans-serif" font-size="13" font-weight="600"><text x="66" y="66" fill="#fda4af">port scan flagged</text><text x="352" y="350" fill="#fda4af">unseen anomaly</text><text x="300" y="32" fill="#99f6e4">benign host</text></g>
-</svg><img class="me" src="img/photo.jpg" alt="Portrait of Md Jihadul Islam" width="440" height="440"></div>
 </div></section>
 
-<section class="band alt"><div class="wrap">
-<div class="figs">
-<div class="fig"><b>100.0%</b><span>macro recall on CIC-IDS2017, B.Sc. thesis (CLEAR-IDS)</span></div>
-<div class="fig"><b>0.781</b><span>mean F1 on 12 unseen-attack tasks (Balanced-TL)</span></div>
-<div class="fig"><b>0.9437</b><span>macro-F1 on 651,191 URLs (URL classifier)</span></div>
-<div class="fig"><b>3.54</b><span>CGPA out of 4.00, B.Sc. in CSE, DIU</span></div>
-</div></div></section>
+<section class="band alt"><div class="wrap two">
+<div class="story">
+<h2>A bit about me</h2>
+<p>I finish my B.Sc. in December 2026 with a CGPA of 3.54. This year went mostly into my thesis, CLEAR-IDS, which I built with my teammate Alvhi Hasan and defended in December.</p>
+<p>One thing my research project taught me: test against a strong, simple baseline. My transfer-learning method beat standard transfer learning, but plain XGBoost still beat both. I kept that result in my report, because it's the useful one.</p>
+<p>Outside class I'm an executive member of three DIU clubs: the Computer &amp; Programming Club, the Cybersecurity Club and the Research Club. I speak Bangla, English and some Hindi.</p>
+</div>
+<div>
+<h2>Right now</h2>
+<ul class="now">
+<li><b>Studying</b><span>Final semester of B.Sc. in CSE at DIU, finishing December 2026.</span></li>
+<li><b>Just finished</b><span>CLEAR-IDS, my B.Sc. thesis on catching known and unseen network attacks.</span></li>
+<li><b>Looking for</b><span>My first full-time role: ML engineer, data analyst or SOC analyst, in Dhaka or remote. I can start right away.</span></li>
+</ul>
+</div>
+</div></section>
 
 <section class="band"><div class="wrap">
-<h2>Selected work</h2>
-<p class="muted">Thesis, research and team projects. Each one has a case study and public code on GitHub.</p>
+<h2>Things I've built</h2>
+<p class="muted">Two research projects and two team projects from class. Each has a write-up and public code.</p>
 <div class="grid g2"><article class="card"><div class="kind">B.Sc. thesis · team of two</div><h3><a href="project-clear-ids.html">CLEAR-IDS</a></h3>
-<p class="muted">A two-stage intrusion detector that catches known attacks with LightGBM and unseen ones with a host-level Isolation Forest, under one conformal false-alarm budget.</p><p><b>100.0% macro recall on CIC-IDS2017</b></p><ul class="tags"><li>LightGBM</li><li>Isolation Forest</li><li>Conformal prediction</li><li>Python</li></ul>
+<p class="muted">My B.Sc. thesis with Alvhi Hasan. We catch known attacks with LightGBM and unseen ones with an Isolation Forest that watches each host, under one false-alarm budget.</p><p><b>100.0% macro recall on CIC-IDS2017</b></p><ul class="tags"><li>LightGBM</li><li>Isolation Forest</li><li>Conformal prediction</li><li>Python</li></ul>
 <a class="more" href="project-clear-ids.html">Read the case study →</a></article><article class="card"><div class="kind">Research project</div><h3><a href="project-balanced-tl.html">Balanced-TL</a></h3>
-<p class="muted">When does transfer learning help an intrusion detector that has only a few labelled examples of a new attack group? Tested on three public datasets across 12 unseen-attack tasks.</p><p><b>Mean F1 0.781 vs 0.759 for standard transfer learning</b></p><ul class="tags"><li>TensorFlow</li><li>Transfer learning</li><li>XGBoost</li><li>Streamlit</li><li>FastAPI</li></ul>
+<p class="muted">I tested when transfer learning really helps a detector that has only a few labelled examples of a new attack. Three public datasets, 12 unseen-attack tasks.</p><p><b>Mean F1 0.781 vs 0.759 for standard transfer learning</b></p><ul class="tags"><li>TensorFlow</li><li>Transfer learning</li><li>XGBoost</li><li>Streamlit</li><li>FastAPI</li></ul>
 <a class="more" href="project-balanced-tl.html">Read the case study →</a></article><article class="card"><div class="kind">Course team project · Machine Learning</div><h3><a href="project-url-classifier.html">Malicious URL classifier</a></h3>
-<p class="muted">A four-class model that sorts URLs into benign, phishing, malware and defacement using lexical features, served through a web interface.</p><p><b>0.9437 macro-F1 on 651,191 URLs</b></p><ul class="tags"><li>XGBoost</li><li>scikit-learn</li><li>Feature engineering</li><li>Python</li></ul>
+<p class="muted">With my ML course team, I built a model that sorts URLs into benign, phishing, malware and defacement from the URL text alone, then put it behind a small web app.</p><p><b>0.9437 macro-F1 on 651,191 URLs</b></p><ul class="tags"><li>XGBoost</li><li>scikit-learn</li><li>Feature engineering</li><li>Python</li></ul>
 <a class="more" href="project-url-classifier.html">Read the case study →</a></article><article class="card"><div class="kind">Course team project · CSE312 DBMS</div><h3><a href="project-bus-ticket.html">Bus ticket management system</a></h3>
-<p class="muted">A database-driven bus ticketing system with Admin, Seller and Customer roles, MySQL views, procedures and seat-locking triggers, and a Node.js REST API.</p><p><b>MySQL triggers lock and release seats automatically</b></p><ul class="tags"><li>MySQL</li><li>SQL</li><li>Node.js</li><li>Express</li></ul>
+<p class="muted">Our DBMS course project: a bus ticketing system with Admin, Seller and Customer roles. MySQL triggers lock a seat when it's booked, and a Node.js API sits on top.</p><p><b>MySQL triggers lock and release seats automatically</b></p><ul class="tags"><li>MySQL</li><li>SQL</li><li>Node.js</li><li>Express</li></ul>
 <a class="more" href="project-bus-ticket.html">Read the case study →</a></article></div>
 </div></section>
 
 <section class="band alt"><div class="wrap">
-<h2>What I'm looking for</h2>
-<p class="lead">Entry-level roles in Dhaka or remote, starting right after I graduate in December 2026.</p>
-<div class="roles">
-<div><b>Machine Learning Engineer</b><span class="muted">Training and testing models on imbalanced data, and wrapping them in Streamlit or FastAPI demos.</span></div>
-<div><b>Data Analyst / Data Scientist</b><span class="muted">Python, pandas, SQL and MySQL, and result charts like the ones in my case studies.</span></div>
-<div><b>SOC / Security Analyst</b><span class="muted">Intrusion and anomaly detection on CIC-IDS2017, CSE-CIC-IDS2018 and UNSW-NB15.</span></div>
-</div>
-<div class="btns"><a class="btn main" href="contact.html">Get in touch</a><a class="btn" href="about.html">About me</a></div>
+<h2>A few results</h2>
+<div class="figs">
+<div class="fig"><b>100.0%</b><span>macro recall on CIC-IDS2017 with CLEAR-IDS, my thesis</span></div>
+<div class="fig"><b>95.7%</b><span>of held-out NMAP scans caught by our host-level stage, against 2.4% for a flow-level model</span></div>
+<div class="fig"><b>0.9437</b><span>macro-F1 for our malicious URL classifier, on 651,191 URLs</span></div>
+</div></div></section>
+
+<section class="band say"><div class="wrap">
+<h2>Say hello</h2>
+<p class="lead">If you're hiring for an entry-level ML, data or security role, or want to talk about intrusion detection, I'd like to hear from you.</p>
+<p><b>jihad4299@gmail.com</b></p>
+<div class="btns"><a class="btn main" href="contact.html">Contact me</a><a class="btn" href="about.html">More about me</a></div>
 </div></section>
 
 </main>
