@@ -4,67 +4,103 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Md Jihadul Islam</title>
-<meta name="claude:search" content="A personal homepage for a computer science graduate who works on machine learning for network intrusion detection. Plain, light pages with a sidebar, a project log table, real code and result tables, and project write-ups with charts. Also called a developer portfolio or academic homepage.">
-<meta name="description" content="Md Jihadul Islam, final-year CSE student at Daffodil International University. Machine learning for network intrusion and anomaly detection.">
+<meta name="claude:search" content="A professional portfolio for a computer science graduate who works on machine learning for network intrusion detection. Light pages with a top menu, a hero with key facts, project rows with thumbnails, real code and results, and case studies with a summary panel. Also called a developer portfolio or CV website.">
+<meta name="description" content="Md Jihadul Islam, final-year CSE student at Daffodil International University. Machine learning for network intrusion and anomaly detection. Open to ML, data and SOC roles.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
-<div class="site">
-<aside>
-<img src="img/photo.jpg" alt="Md Jihadul Islam" width="440" height="440">
-<a class="name" href="index.html">Md Jihadul Islam</a>
-<p class="role">Machine learning for network security. Final-year CSE, Daffodil International University.</p>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="img/photo.jpg" alt="" width="34" height="34">Md Jihadul Islam</a>
 <nav aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
-<ul>
-<li><a href="mailto:jihad4299@gmail.com">jihad4299@gmail.com</a></li>
-<li><a href="https://github.com/zer0rJR">github.com/zer0rJR</a></li>
-<li><a href="https://www.linkedin.com/in/jihad1221">linkedin.com/in/jihad1221</a></li>
-</ul>
-<p class="where">Mirpur, Dhaka</p>
-</aside>
+<a class="btn main hide-s" href="mailto:jihad4299@gmail.com">Email me</a>
+</div></header>
 <main>
 
-<p class="intro">I'm Jihadul. I'm finishing a computer science degree in Dhaka, and I build machine learning models that catch network attacks, including ones the model has never seen.</p>
-<p>My thesis, CLEAR-IDS, does that with two stages: LightGBM for attacks it knows, and an Isolation Forest that watches each host for everything else. Alongside it I ran a research project on when transfer learning helps a detector that has only a few labelled examples of a new attack.</p>
-<p>I graduate on 31 December 2026 and I'm looking for my first full-time role as a machine learning engineer, data analyst or SOC analyst, in Dhaka or remote. The easiest way to reach me is <a href="mailto:jihad4299@gmail.com">jihad4299@gmail.com</a>.</p>
-
-<h2>Projects</h2>
-<p class="small muted">Newest first. The red edge marks the security projects.</p>
-<table class="log"><thead><tr><th>When</th><th>Project</th><th>What</th><th>Result</th></tr></thead><tbody><tr class="ids"><td>Dec 2026</td><td><a href="project-clear-ids.html">CLEAR-IDS</a></td><td>B.Sc. thesis, with Alvhi Hasan</td><td class="r">100.0% macro recall, CIC-IDS2017</td></tr><tr class="ids"><td>2026</td><td><a href="project-balanced-tl.html">Balanced-TL</a></td><td>Research project</td><td class="r">F1 0.781 vs 0.759, 12 tasks</td></tr><tr class="ids"><td>2026</td><td><a href="project-url-classifier.html">Malicious URL classifier</a></td><td>ML course, team</td><td class="r">0.9437 macro-F1, 651,191 URLs</td></tr><tr class=""><td>Apr 2025</td><td><a href="project-bus-ticket.html">Bus ticket system</a></td><td>DBMS course, team of five</td><td class="r">MySQL triggers, Node.js API</td></tr></tbody></table>
-
-<h2>How CLEAR-IDS decides</h2>
-<p>This is the actual decision rule from the thesis code. Every flow gets two scores; stage 2 only sees what stage 1 let through, so the two stages share one false-alarm budget.</p>
-<pre><code><span class="k">def</span> decide(s1, s2, t1, t2):
-    <span class="c">&quot;&quot;&quot;0 = accepted, 1 = known-attack alert (stage 1), 2 = unknown-anomaly alert (stage 2).&quot;&quot;&quot;</span>
-    out = np.zeros(len(s1), np.int8)
-    out[s1 &gt; t1] = 1
-    out[(s1 &lt;= t1) &amp; (s2 &gt; t2)] = 2
-    <span class="k">return</span> out</code></pre>
-<p class="cap">From <a href="https://github.com/zer0rJR/clear-ids/blob/main/src/phase_a.py">src/phase_a.py</a>. With it, the host-level stage caught 95.7% of held-out NMAP scans, where a flow-level model caught 2.4%.</p>
-
-<h2>One fold from the forgetting test</h2>
-<p>Fine-tuning on a new attack type can make a model forget the old ones. Here is one fold from my forgetting test, on CIC-IDS2017 with web and infiltration attacks held out:</p>
-<table class="num"><thead><tr><th>Model</th><th>Source AP before</th><th>Source AP after</th></tr></thead>
-<tbody><tr><td>Balanced-TL</td><td>1.000</td><td class="bad">0.639</td></tr><tr><td>Balanced-TL with replay</td><td>1.000</td><td>0.998</td></tr></tbody></table>
-<p class="cap">From <a href="https://github.com/zer0rJR/intrusion-detection-transfer-learning/blob/main/results/fix1_forgetting.csv">results/fix1_forgetting.csv</a>. Across all tasks, replay lifted mean source AP from 0.818 to 0.977. Plain XGBoost still beat every transfer method on the new attacks (F1 0.810), and I kept that in the write-up.</p>
-
-<h2>Timeline</h2>
-<ul class="tl">
-<li><span>15 Dec 2026</span><span>Published the code for CLEAR-IDS and Balanced-TL on GitHub.</span></li>
-<li><span>12 Dec 2026</span><span>Defended my B.Sc. thesis, CLEAR-IDS, with Alvhi Hasan.</span></li>
-<li><span>2026</span><span>Malicious URL classifier for the Machine Learning course.</span></li>
-<li><span>Apr 2025</span><span>Bus ticket system for CSE312, Database Management System.</span></li>
-<li><span>Jan 2023</span><span>Started B.Sc. in Computer Science and Engineering at DIU.</span></li>
-<li><span>2021</span><span>HSC, Science, Narsingdi Public College. GPA 4.92 out of 5.</span></li>
-</ul>
-
-<h2>Outside class</h2>
-<p>I'm an executive member of the Computer &amp; Programming Club, the Cybersecurity Club and the Research Club at DIU. I grew up in Shibpur, Narsingdi, and I speak Bangla, English and some Hindi.</p>
-
-<footer>Last updated 16 December 2026. Plain HTML and CSS on GitHub Pages; the source is in <a href="https://github.com/zer0rJR/zer0rJR.github.io">zer0rJR.github.io</a>.</footer>
-</main>
+<section class="hero"><div class="wrap">
+<div>
+<div class="status">Available now for full-time roles</div>
+<h1>I build machine learning models that catch network attacks.</h1>
+<p class="lead">I'm Md Jihadul Islam, a final-year Computer Science and Engineering student at Daffodil International University in Dhaka. My thesis detects both known attacks and ones a model has never seen.</p>
+<div class="btns"><a class="btn main" href="#work">View my projects</a><a class="btn" href="mailto:jihad4299@gmail.com">Email me</a></div>
+<dl class="facts">
+<div><dt>Based in</dt><dd>Mirpur, Dhaka</dd></div>
+<div><dt>Graduating</dt><dd>31 Dec 2026</dd></div>
+<div><dt>CGPA</dt><dd>3.54 out of 4</dd></div>
+<div><dt>Looking for</dt><dd>ML, data or SOC roles</dd></div>
+</dl>
 </div>
+<figure class="portrait" style="margin:0;padding:0;background:none;border:0"><img src="img/photo.jpg" alt="Portrait of Md Jihadul Islam" width="440" height="440"></figure>
+</div></section>
+
+<section id="work" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><h2>Selected projects</h2><p>Newest first. Security projects are labelled in red.</p></div>
+<article class="proj ids"><a class="thumb" href="project-clear-ids.html"><img src="img/thumb-clear-ids.jpg" alt="Part of the CLEAR-IDS pipeline diagram: online detection and recalibration" loading="lazy" width="960" height="600"></a>
+<div><div class="kind">B.Sc. thesis, team of two</div><h3><a href="project-clear-ids.html">CLEAR-IDS: Two-Stage Hybrid Intrusion and Anomaly Detection</a></h3><p class="muted">My B.Sc. thesis with Alvhi Hasan. We catch known attacks with LightGBM and unseen ones with an Isolation Forest that watches each host, under one false-alarm budget.</p>
+<div class="result"><b>100.0%</b><span>macro recall on CIC-IDS2017</span></div><ul class="stack"><li>LightGBM</li><li>Isolation Forest</li><li>Conformal prediction</li><li>Python</li></ul>
+<div class="links"><a href="project-clear-ids.html">Read the case study</a><a href="https://github.com/zer0rJR/clear-ids">Code on GitHub</a></div></div></article><article class="proj ids"><a class="thumb" href="project-balanced-tl.html"><img src="img/thumb-balanced-tl.jpg" alt="Heatmap of F1 scores for four methods across attack groups" loading="lazy" width="960" height="600"></a>
+<div><div class="kind">Research project</div><h3><a href="project-balanced-tl.html">Intrusion and Anomaly Detection Using Transfer Learning</a></h3><p class="muted">I tested when transfer learning really helps a detector that has only a few labelled examples of a new attack. Three public datasets, 12 unseen-attack tasks.</p>
+<div class="result"><b>0.781</b><span>mean F1, vs 0.759 for standard transfer learning</span></div><ul class="stack"><li>TensorFlow</li><li>Transfer learning</li><li>XGBoost</li><li>Streamlit</li><li>FastAPI</li></ul>
+<div class="links"><a href="project-balanced-tl.html">Read the case study</a><a href="https://github.com/zer0rJR/intrusion-detection-transfer-learning">Code on GitHub</a></div></div></article><article class="proj ids"><a class="thumb" href="project-url-classifier.html"><img src="img/thumb-url.png" alt="Diagram: URL text to lexical features to XGBoost to four classes" loading="lazy" width="960" height="600"></a>
+<div><div class="kind">Course team project, Machine Learning</div><h3><a href="project-url-classifier.html">Malicious URL Classifier</a></h3><p class="muted">With my ML course team, I built a model that sorts URLs into benign, phishing, malware and defacement from the URL text alone, then put it behind a small web app.</p>
+<div class="result"><b>0.9437</b><span>macro-F1 on 651,191 URLs</span></div><ul class="stack"><li>XGBoost</li><li>scikit-learn</li><li>Feature engineering</li><li>Python</li></ul>
+<div class="links"><a href="project-url-classifier.html">Read the case study</a><a href="https://github.com/zer0rJR/url-classifier-app">Code on GitHub</a></div></div></article><article class="proj"><a class="thumb" href="project-bus-ticket.html"><img src="img/thumb-bus.png" alt="Database diagram of users, tickets, payments, buses, schedules, seats, routes and feedback" loading="lazy" width="960" height="600"></a>
+<div><div class="kind">Course team project, CSE312 DBMS</div><h3><a href="project-bus-ticket.html">Bus Ticket and Service Management System</a></h3><p class="muted">Our DBMS course project: a bus ticketing system with Admin, Seller and Customer roles. MySQL triggers lock a seat when it's booked, and a Node.js API sits on top.</p>
+<div class="result"><b>6</b><span>views, procedures and triggers in MySQL</span></div><ul class="stack"><li>MySQL</li><li>SQL</li><li>Node.js</li><li>Express</li></ul>
+<div class="links"><a href="project-bus-ticket.html">Read the case study</a><a href="https://github.com/zer0rJR/Bus-ticket-Management-System">Code on GitHub</a></div></div></article>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="sec-head"><h2>From the code and results</h2><p>Straight from my repositories, not rewritten for this page.</p></div>
+<div class="proof">
+<div class="panel"><h3>How CLEAR-IDS decides</h3>
+<p class="small muted" style="margin:0">Every flow gets two scores. Stage 2 only sees what stage 1 lets through, so both stages share one false-alarm budget.</p>
+<pre><code><span class="k">def</span> decide(s1, s2, t1, t2):
+    out = np.zeros(len(s1), np.int8)
+    out[s1 &gt; t1] = 1                    <span class="c"># known attack</span>
+    out[(s1 &lt;= t1) &amp; (s2 &gt; t2)] = 2     <span class="c"># unseen anomaly</span>
+    <span class="k">return</span> out</code></pre>
+<p class="cap">Simplified from <a href="https://github.com/zer0rJR/clear-ids/blob/main/src/phase_a.py">src/phase_a.py</a> (docstring trimmed, comments added).</p></div>
+<div class="panel"><h3>Fine-tuning made the model forget</h3>
+<p class="small muted" style="margin:0">One fold of my forgetting test: CIC-IDS2017, web and infiltration attacks held out.</p>
+<table class="num"><thead><tr><th>Model</th><th>Source AP before</th><th>After</th></tr></thead>
+<tbody><tr><td>Balanced-TL</td><td>1.000</td><td class="bad">0.639</td></tr><tr><td>With replay</td><td>1.000</td><td class="good">0.998</td></tr></tbody></table>
+<p class="cap">From <a href="https://github.com/zer0rJR/intrusion-detection-transfer-learning/blob/main/results/fix1_forgetting.csv">results/fix1_forgetting.csv</a>. Across all tasks, replay lifted mean source AP from 0.818 to 0.977.</p></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap cols">
+<div><h2>Education</h2>
+<ul class="tl">
+<li><span>2023 to 2026</span><span><b>B.Sc. in Computer Science and Engineering</b><em>Daffodil International University. CGPA 3.54 out of 4. Thesis defended 12 December 2026.</em></span></li>
+<li><span>2021</span><span><b>Higher Secondary Certificate, Science</b><em>Narsingdi Public College. GPA 4.92 out of 5.</em></span></li>
+<li><span>2019</span><span><b>Secondary School Certificate, Science</b><em>Gulesta Hafiz Memorial Institute. GPA 4.61 out of 5.</em></span></li>
+</ul></div>
+<div><h2>Leadership</h2>
+<ul class="tl">
+<li><span>Executive member</span><span><b>Computer &amp; Programming Club (CPC)</b><em>Daffodil International University</em></span></li>
+<li><span>Executive member</span><span><b>Cybersecurity Club</b><em>Daffodil International University</em></span></li>
+<li><span>Executive member</span><span><b>Research Club</b><em>Daffodil International University</em></span></li>
+</ul></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>Tools I use</h2>
+<div class="skills">
+<div><h3>Machine learning</h3><ul><li>Python</li><li>TensorFlow and Keras</li><li>scikit-learn</li><li>XGBoost, LightGBM</li></ul></div>
+<div><h3>Security</h3><ul><li>Intrusion detection</li><li>Anomaly detection</li><li>Network security</li><li>Cisco Packet Tracer</li></ul></div>
+<div><h3>Data</h3><ul><li>pandas, NumPy</li><li>Matplotlib</li><li>SQL and MySQL</li></ul></div>
+<div><h3>Building</h3><ul><li>Streamlit, FastAPI</li><li>Java, C++, C</li><li>Git and GitHub</li><li>Kaggle, Google Colab</li></ul></div>
+</div>
+</div></section>
+
+<section class="reach"><div class="wrap">
+<div><h2>Hiring for an entry-level ML, data or security role?</h2><p class="muted" style="margin:0">I can start right away, in Dhaka or remote. Email is the quickest way to reach me: jihad4299@gmail.com</p></div>
+<div class="btns"><a class="btn main" href="mailto:jihad4299@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/jihad1221">LinkedIn</a><a class="btn" href="https://github.com/zer0rJR">GitHub</a></div>
+</div></section>
+
+</main>
+<footer><div class="wrap"><span>Md Jihadul Islam, Dhaka. Last updated 16 December 2026.</span><span><a href="https://github.com/zer0rJR">GitHub</a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/jihad1221">LinkedIn</a>&nbsp;&nbsp;<a href="mailto:jihad4299@gmail.com">jihad4299@gmail.com</a></span></div></footer>
 </body>
 </html>

@@ -4,45 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact – Md Jihadul Islam</title>
-<meta name="claude:search" content="A personal homepage for a computer science graduate who works on machine learning for network intrusion detection. Plain, light pages with a sidebar, a project log table, real code and result tables, and project write-ups with charts. Also called a developer portfolio or academic homepage.">
-<meta name="description" content="Md Jihadul Islam, final-year CSE student at Daffodil International University. Machine learning for network intrusion and anomaly detection.">
+<meta name="claude:search" content="A professional portfolio for a computer science graduate who works on machine learning for network intrusion detection. Light pages with a top menu, a hero with key facts, project rows with thumbnails, real code and results, and case studies with a summary panel. Also called a developer portfolio or CV website.">
+<meta name="description" content="Md Jihadul Islam, final-year CSE student at Daffodil International University. Machine learning for network intrusion and anomaly detection. Open to ML, data and SOC roles.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
-<div class="site">
-<aside>
-<img src="img/photo.jpg" alt="Md Jihadul Islam" width="440" height="440">
-<a class="name" href="index.html">Md Jihadul Islam</a>
-<p class="role">Machine learning for network security. Final-year CSE, Daffodil International University.</p>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="img/photo.jpg" alt="" width="34" height="34">Md Jihadul Islam</a>
 <nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html" aria-current=page>Contact</a></nav>
-<ul>
-<li><a href="mailto:jihad4299@gmail.com">jihad4299@gmail.com</a></li>
-<li><a href="https://github.com/zer0rJR">github.com/zer0rJR</a></li>
-<li><a href="https://www.linkedin.com/in/jihad1221">linkedin.com/in/jihad1221</a></li>
-</ul>
-<p class="where">Mirpur, Dhaka</p>
-</aside>
+<a class="btn main hide-s" href="mailto:jihad4299@gmail.com">Email me</a>
+</div></header>
 <main>
 
-<style>#copied{color:var(--blue);font-size:15px;min-height:1.4em}button.cp{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);cursor:pointer;min-height:44px}</style>
+<style>#copied{color:var(--blue);font-size:15px;min-height:1.4em;margin-top:8px}button.btn{font:inherit;font-weight:600;cursor:pointer}</style>
+<section class="page"><div class="wrap"><div class="body">
 <h1>Contact</h1>
-<p>I'm looking for my first full-time role as a machine learning engineer, data analyst or SOC analyst, in Dhaka or remote, and I can start right away. Email is the quickest way to reach me.</p>
-<ul class="tl">
-<li><span>Email</span><span><a href="mailto:jihad4299@gmail.com">jihad4299@gmail.com</a> <button class="cp" id="copy" type="button">Copy</button></span></li>
+<p class="lead">I'm looking for my first full-time role as a machine learning engineer, data analyst or SOC analyst, in Dhaka or remote, and I can start right away. Email is the quickest way to reach me.</p>
+<div class="panel" style="margin-top:24px">
+<ul class="tl" style="margin:0">
+<li style="border-top:0;padding-top:0"><span>Email</span><span><b>jihad4299@gmail.com</b></span></li>
 <li><span>LinkedIn</span><span><a href="https://www.linkedin.com/in/jihad1221">linkedin.com/in/jihad1221</a></span></li>
 <li><span>GitHub</span><span><a href="https://github.com/zer0rJR">github.com/zer0rJR</a></span></li>
 <li><span>Location</span><span>Mirpur, Dhaka, Bangladesh</span></li>
 </ul>
+<div class="btns"><a class="btn main" href="mailto:jihad4299@gmail.com">Write an email</a><button class="btn" id="copy" type="button">Copy email address</button></div>
 <div id="copied" role="status"></div>
+</div>
+</div></div></section>
 <script>{
 const b=document.getElementById('copy'),s=document.getElementById('copied');
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('jihad4299@gmail.com');s.textContent='Email address copied.'}catch(e){s.textContent='Copy did not work here. The address is jihad4299@gmail.com.'}});
 }</script>
 
-<footer>Last updated 16 December 2026. Plain HTML and CSS on GitHub Pages; the source is in <a href="https://github.com/zer0rJR/zer0rJR.github.io">zer0rJR.github.io</a>.</footer>
 </main>
-</div>
+<footer><div class="wrap"><span>Md Jihadul Islam, Dhaka. Last updated 16 December 2026.</span><span><a href="https://github.com/zer0rJR">GitHub</a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/jihad1221">LinkedIn</a>&nbsp;&nbsp;<a href="mailto:jihad4299@gmail.com">jihad4299@gmail.com</a></span></div></footer>
 </body>
 </html>

@@ -4,38 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Balanced-TL – Md Jihadul Islam</title>
-<meta name="claude:search" content="A personal homepage for a computer science graduate who works on machine learning for network intrusion detection. Plain, light pages with a sidebar, a project log table, real code and result tables, and project write-ups with charts. Also called a developer portfolio or academic homepage.">
-<meta name="description" content="Md Jihadul Islam, final-year CSE student at Daffodil International University. Machine learning for network intrusion and anomaly detection.">
+<meta name="claude:search" content="A professional portfolio for a computer science graduate who works on machine learning for network intrusion detection. Light pages with a top menu, a hero with key facts, project rows with thumbnails, real code and results, and case studies with a summary panel. Also called a developer portfolio or CV website.">
+<meta name="description" content="Md Jihadul Islam, final-year CSE student at Daffodil International University. Machine learning for network intrusion and anomaly detection. Open to ML, data and SOC roles.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
-<div class="site">
-<aside>
-<img src="img/photo.jpg" alt="Md Jihadul Islam" width="440" height="440">
-<a class="name" href="index.html">Md Jihadul Islam</a>
-<p class="role">Machine learning for network security. Final-year CSE, Daffodil International University.</p>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="img/photo.jpg" alt="" width="34" height="34">Md Jihadul Islam</a>
 <nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current=page>Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
-<ul>
-<li><a href="mailto:jihad4299@gmail.com">jihad4299@gmail.com</a></li>
-<li><a href="https://github.com/zer0rJR">github.com/zer0rJR</a></li>
-<li><a href="https://www.linkedin.com/in/jihad1221">linkedin.com/in/jihad1221</a></li>
-</ul>
-<p class="where">Mirpur, Dhaka</p>
-</aside>
+<a class="btn main hide-s" href="mailto:jihad4299@gmail.com">Email me</a>
+</div></header>
 <main>
+<section class="cs"><div class="wrap"><div class="body">
 
-<section class="band"><div class="wrap">
 <div class="crumb"><a href="projects.html">Back to all projects</a></div>
 <div class="kind">Research project</div>
 <h1>When does transfer learning help intrusion detection?</h1>
 <p class="lead">Detectors do well on attacks they were trained on and struggle when a new kind shows up. Labels are expensive, and fine-tuning can make a model forget what it knew. In this project I tested when transfer learning actually helps, if you only have a few labelled examples of the new attack.</p>
-<dl class="meta"><div><dt>Datasets</dt><dd>CIC-IDS2017, CSE-CIC-IDS2018, UNSW-NB15</dd></div><div><dt>Protocol</dt><dd>12 leave-one-attack-group-out tasks, 7 folds, at most 150 labelled attacks per fold</dd></div><div><dt>Stack</dt><dd>Python, TensorFlow/Keras, scikit-learn, XGBoost, imbalanced-learn</dd></div><div><dt>Demo</dt><dd>Streamlit app and FastAPI service</dd></div></dl>
-<div class="btns"><a class="btn main" href="https://github.com/zer0rJR/intrusion-detection-transfer-learning">Code, notebooks and demo</a></div>
-</div></section>
 
-<section class="band alt"><div class="wrap">
+<div class="btns"><a class="btn main" href="https://github.com/zer0rJR/intrusion-detection-transfer-learning">Code, notebooks and demo</a></div>
+
+
+
 <h2>Results</h2>
 <div class="two">
 <div><h3>Mean target F1 over 12 tasks</h3>
@@ -47,9 +39,9 @@
 <p class="muted">The zero-day extension with anomaly detectors gave no consistent improvement and is reported as a negative result.</p></div>
 </div>
 <figure><img src="img/tl-heatmap.jpg" alt="Heatmap of target F1 for Scratch, TL, Balanced-TL and XGBoost across 12 attack-group tasks" loading="lazy" width="1300" height="925"><figcaption>Target F1 for each of the 12 held-out attack groups.</figcaption></figure>
-</div></section>
 
-<section class="band"><div class="wrap">
+
+
 <h2>What I built</h2>
 <ol class="steps">
 <li><b>Balanced-TL.</b> A multilayer perceptron pretrained on source traffic, then fine-tuned on the target attack group with training-only minority oversampling, so the few new attack examples are not drowned out by benign traffic.</li>
@@ -62,10 +54,9 @@
 <figure><img src="img/tl-retention.jpg" alt="Dot plot of source average precision after adaptation for each task" loading="lazy" width="1300" height="859"><figcaption>Source average precision after adaptation; the black mark is before adaptation.</figcaption></figure>
 </div>
 <p class="muted">An earlier cross-dataset experiment (one seed) adapted a CIC-IDS2017 network to UNSW-NB15 through a trainable feature adapter and reached F1 0.9232, against 0.9109 from scratch.</p>
-</div></section>
 
-<footer>Last updated 16 December 2026. Plain HTML and CSS on GitHub Pages; the source is in <a href="https://github.com/zer0rJR/zer0rJR.github.io">zer0rJR.github.io</a>.</footer>
+<nav class="next"><a href="projects.html"><span>Back to</span>All projects</a><a href="project-url-classifier.html" style="text-align:right"><span>Next project</span>Malicious URL Classifier</a></nav></div><aside class="summary"><dl><dt>Datasets</dt><dd>CIC-IDS2017, CSE-CIC-IDS2018, UNSW-NB15</dd><dt>Protocol</dt><dd>12 leave-one-attack-group-out tasks, 7 folds, at most 150 labelled attacks per fold</dd><dt>Stack</dt><dd>Python, TensorFlow/Keras, scikit-learn, XGBoost, imbalanced-learn</dd><dt>Demo</dt><dd>Streamlit app and FastAPI service</dd></dl><a class="btn main" href="https://github.com/zer0rJR/intrusion-detection-transfer-learning">View code on GitHub</a><a class="btn" style="margin-top:10px" href="mailto:jihad4299@gmail.com">Ask me about it</a></aside></div></section>
 </main>
-</div>
+<footer><div class="wrap"><span>Md Jihadul Islam, Dhaka. Last updated 16 December 2026.</span><span><a href="https://github.com/zer0rJR">GitHub</a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/jihad1221">LinkedIn</a>&nbsp;&nbsp;<a href="mailto:jihad4299@gmail.com">jihad4299@gmail.com</a></span></div></footer>
 </body>
 </html>
