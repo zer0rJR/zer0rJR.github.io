@@ -3,37 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects · Md Jihadul Islam</title>
-<meta name="claude:search" content="A multi-page personal portfolio for a computer science graduate working on machine learning for cybersecurity. Dark navy pages with teal accents show projects, case studies with result charts, education, skills and contact details. Also called a developer portfolio or CV website.">
-<meta name="description" content="Md Jihadul Islam: final-year CSE student at Daffodil International University working on machine learning for cybersecurity, intrusion and anomaly detection, and data analysis.">
+<title>Projects – Md Jihadul Islam</title>
+<meta name="claude:search" content="A personal homepage for a computer science graduate who works on machine learning for network intrusion detection. Plain, light pages with a sidebar, a project log table, real code and result tables, and project write-ups with charts. Also called a developer portfolio or academic homepage.">
+<meta name="description" content="Md Jihadul Islam, final-year CSE student at Daffodil International University. Machine learning for network intrusion and anomaly detection.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="index.html">Md Jihadul Islam</a><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current=page>Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<div class="site">
+<aside>
+<img src="img/photo.jpg" alt="Md Jihadul Islam" width="440" height="440">
+<a class="name" href="index.html">Md Jihadul Islam</a>
+<p class="role">Machine learning for network security. Final-year CSE, Daffodil International University.</p>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current=page>Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<ul>
+<li><a href="mailto:jihad4299@gmail.com">jihad4299@gmail.com</a></li>
+<li><a href="https://github.com/zer0rJR">github.com/zer0rJR</a></li>
+<li><a href="https://www.linkedin.com/in/jihad1221">linkedin.com/in/jihad1221</a></li>
+</ul>
+<p class="where">Mirpur, Dhaka</p>
+</aside>
 <main>
 
-<section class="band"><div class="wrap">
 <h1>Projects</h1>
-<p class="lead">Here's what I've worked on, newest first. Each write-up says what problem I was solving, what I built, and what the numbers showed, including the parts that didn't work.</p>
-<div style="margin-top:28px"><article class="work"><a class="cover" href="project-clear-ids.html"><img src="img/clear-ids-recall.jpg" alt="Chart of macro recall for CLEAR-IDS" loading="lazy"></a><div class="wt"><div class="kind">B.Sc. thesis · team of two</div>
-<h3><a href="project-clear-ids.html">CLEAR-IDS: Two-Stage Hybrid Intrusion and Anomaly Detection</a></h3><p class="muted">My B.Sc. thesis with Alvhi Hasan. We catch known attacks with LightGBM and unseen ones with an Isolation Forest that watches each host, under one false-alarm budget.</p><p class="stat">100.0% macro recall on CIC-IDS2017</p>
-<ul class="tags"><li>LightGBM</li><li>Isolation Forest</li><li>Conformal prediction</li><li>Python</li></ul><div class="links"><a href="project-clear-ids.html">Read the write-up →</a><a href="https://github.com/zer0rJR/clear-ids">Code</a></div></div></article><article class="work"><a class="cover" href="project-balanced-tl.html"><img src="img/tl-heatmap.jpg" alt="Heatmap of F1 scores" loading="lazy"></a><div class="wt"><div class="kind">Research project</div>
-<h3><a href="project-balanced-tl.html">Intrusion and Anomaly Detection Using Transfer Learning</a></h3><p class="muted">I tested when transfer learning really helps a detector that has only a few labelled examples of a new attack. Three public datasets, 12 unseen-attack tasks.</p><p class="stat">Mean F1 0.781 vs 0.759 for standard transfer learning</p>
-<ul class="tags"><li>TensorFlow</li><li>Transfer learning</li><li>XGBoost</li><li>Streamlit</li><li>FastAPI</li></ul><div class="links"><a href="project-balanced-tl.html">Read the write-up →</a><a href="https://github.com/zer0rJR/intrusion-detection-transfer-learning">Code</a></div></div></article><article class="work"><a class="cover tc" href="project-url-classifier.html"><b>651,191</b><span>URLs in the training data</span></a><div class="wt"><div class="kind">Course team project · Machine Learning</div>
-<h3><a href="project-url-classifier.html">Malicious URL Classifier</a></h3><p class="muted">With my ML course team, I built a model that sorts URLs into benign, phishing, malware and defacement from the URL text alone, then put it behind a small web app.</p><p class="stat">0.9437 macro-F1 on 651,191 URLs</p>
-<ul class="tags"><li>XGBoost</li><li>scikit-learn</li><li>Feature engineering</li><li>Python</li></ul><div class="links"><a href="project-url-classifier.html">Read the write-up →</a><a href="https://github.com/zer0rJR/url-classifier-app">Code</a></div></div></article><article class="work"><a class="cover tc" href="project-bus-ticket.html"><b>6</b><span>views, procedures and triggers in MySQL</span></a><div class="wt"><div class="kind">Course team project · CSE312 DBMS</div>
-<h3><a href="project-bus-ticket.html">Bus Ticket and Service Management System</a></h3><p class="muted">Our DBMS course project: a bus ticketing system with Admin, Seller and Customer roles. MySQL triggers lock a seat when it's booked, and a Node.js API sits on top.</p><p class="stat">MySQL triggers lock and release seats automatically</p>
-<ul class="tags"><li>MySQL</li><li>SQL</li><li>Node.js</li><li>Express</li></ul><div class="links"><a href="project-bus-ticket.html">Read the write-up →</a><a href="https://github.com/zer0rJR/Bus-ticket-Management-System">Code</a></div></div></article></div>
-</div></section>
-<section class="band alt"><div class="wrap">
-<h2>More on GitHub</h2>
-<p class="muted">Smaller course and practice repositories, including WordClude and C exercises, are on my GitHub profile.</p>
-<div class="btns"><a class="btn" href="https://github.com/zer0rJR">github.com/zer0rJR</a></div>
-</div></section>
+<p>Two research projects and two team projects from class. Each write-up covers the problem, what I built, the numbers, and what didn't work.</p>
+<table class="log"><thead><tr><th>When</th><th>Project</th><th>What</th><th>Result</th></tr></thead><tbody><tr class="ids"><td>Dec 2026</td><td><a href="project-clear-ids.html">CLEAR-IDS</a></td><td>B.Sc. thesis, with Alvhi Hasan</td><td class="r">100.0% macro recall, CIC-IDS2017</td></tr><tr class="ids"><td>2026</td><td><a href="project-balanced-tl.html">Balanced-TL</a></td><td>Research project</td><td class="r">F1 0.781 vs 0.759, 12 tasks</td></tr><tr class="ids"><td>2026</td><td><a href="project-url-classifier.html">Malicious URL classifier</a></td><td>ML course, team</td><td class="r">0.9437 macro-F1, 651,191 URLs</td></tr><tr class=""><td>Apr 2025</td><td><a href="project-bus-ticket.html">Bus ticket system</a></td><td>DBMS course, team of five</td><td class="r">MySQL triggers, Node.js API</td></tr></tbody></table>
+<div class="entry"><h3><a href="project-clear-ids.html">CLEAR-IDS: Two-Stage Hybrid Intrusion and Anomaly Detection</a></h3><div class="what">B.Sc. thesis, team of two</div>
+<p>My B.Sc. thesis with Alvhi Hasan. We catch known attacks with LightGBM and unseen ones with an Isolation Forest that watches each host, under one false-alarm budget.</p><p><b>100.0% macro recall on CIC-IDS2017</b></p><div class="links"><a href="project-clear-ids.html">Write-up</a><a href="https://github.com/zer0rJR/clear-ids">Code on GitHub</a></div></div><div class="entry"><h3><a href="project-balanced-tl.html">Intrusion and Anomaly Detection Using Transfer Learning</a></h3><div class="what">Research project</div>
+<p>I tested when transfer learning really helps a detector that has only a few labelled examples of a new attack. Three public datasets, 12 unseen-attack tasks.</p><p><b>Mean F1 0.781 vs 0.759 for standard transfer learning</b></p><div class="links"><a href="project-balanced-tl.html">Write-up</a><a href="https://github.com/zer0rJR/intrusion-detection-transfer-learning">Code on GitHub</a></div></div><div class="entry"><h3><a href="project-url-classifier.html">Malicious URL Classifier</a></h3><div class="what">Course team project, Machine Learning</div>
+<p>With my ML course team, I built a model that sorts URLs into benign, phishing, malware and defacement from the URL text alone, then put it behind a small web app.</p><p><b>0.9437 macro-F1 on 651,191 URLs</b></p><div class="links"><a href="project-url-classifier.html">Write-up</a><a href="https://github.com/zer0rJR/url-classifier-app">Code on GitHub</a></div></div><div class="entry"><h3><a href="project-bus-ticket.html">Bus Ticket and Service Management System</a></h3><div class="what">Course team project, CSE312 DBMS</div>
+<p>Our DBMS course project: a bus ticketing system with Admin, Seller and Customer roles. MySQL triggers lock a seat when it's booked, and a Node.js API sits on top.</p><p><b>MySQL triggers lock and release seats automatically</b></p><div class="links"><a href="project-bus-ticket.html">Write-up</a><a href="https://github.com/zer0rJR/Bus-ticket-Management-System">Code on GitHub</a></div></div>
+<p class="small muted" style="margin-top:18px">Smaller course and practice code, including WordClude and C exercises, is on <a href="https://github.com/zer0rJR">my GitHub</a>.</p>
 
+<footer>Last updated 16 December 2026. Plain HTML and CSS on GitHub Pages; the source is in <a href="https://github.com/zer0rJR/zer0rJR.github.io">zer0rJR.github.io</a>.</footer>
 </main>
-<footer><div class="wrap"><span>© 2026 Md Jihadul Islam · B.Sc. in CSE, Daffodil International University</span><span><a href="https://github.com/zer0rJR">GitHub</a> · <a href="https://www.linkedin.com/in/jihad1221">LinkedIn</a> · jihad4299@gmail.com</span></div></footer>
+</div>
 </body>
 </html>
