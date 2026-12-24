@@ -226,3 +226,11 @@ h1,h2,.big{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;lett
 @media(max-width:640px){.docs{grid-template-columns:minmax(0,1fr)}.doc .prev{max-width:none}}
 /* four CV cards */
 @media(min-width:1001px){.docs{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.doc .btns .btn{flex:1 1 100%}}
+/* certificates */
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,30px)}
+.cert{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:16px;display:flex;flex-direction:column}
+.cert .shot{display:block;border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-bottom:16px;background:#fff}
+.cert .shot img{width:100%;transition:transform .3s}.cert .shot:hover img{transform:scale(1.03)}
+.cert h3{font-size:19px;margin-bottom:6px}.cert p{margin-bottom:10px}.cert>a:last-child{margin-top:auto;font-weight:600;font-size:15.5px;padding:8px 0}
+@media(max-width:860px){.certs{grid-template-columns:minmax(0,1fr)}}
+#certificates{scroll-margin-top:32px}
